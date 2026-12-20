@@ -37,7 +37,7 @@ module.exports = {
 
   // ---- 5. EMAIL LIST (the asset that compounds year to year) -----------
   // Free form endpoint from formspree.io or buttondown.email.
-  newsletterEndpoint: "",      // "https://formspree.io/f/xxxxxxx"
+  newsletterEndpoint: "https://buttondown.com/api/emails/embed-subscribe/thiruppavai",
 
   // ---- 6. TRAFFIC ------------------------------------------------------
   gaId:       "",              // "G-XXXXXXXXXX" from Google Analytics

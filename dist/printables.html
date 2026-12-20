@@ -56,7 +56,14 @@
 </tbody></table></div>
 <p class="note">Making the file: open <code>index.html</code> in Chrome, press Ctrl/Cmd&nbsp;+&nbsp;P and choose <em>Save as PDF</em>, then upload that file to Razorpay Payment Pages, Instamojo or Gumroad and paste the buy link into <code>productUrl</code> in <code>config.js</code>.</p>
 <section class="signup"><h2>Get each morning's pasuram by email</h2>
-<p>Set <code>newsletterEndpoint</code> in <code>config.js</code> (a free Formspree or Buttondown form) and this sign-up goes live. The list is the one asset that carries from this Margazhi to the next.</p></section>
+<p>One mail a day through Margazhi &mdash; the pasuram, the Tanglish reading and the meaning. Nothing else, and you can leave any time.</p>
+<form id="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/thiruppavai" method="post">
+<label class="sr-only" for="email">Email address</label>
+<input id="email" name="email" type="email" required autocomplete="email" placeholder="your@email.com">
+<button class="btn" type="submit">Send me the daily pasuram</button>
+</form>
+<p class="msg" id="submsg" hidden>Thank you &mdash; check your inbox to confirm.</p>
+</section>
 <div class="adrail"><div class="ph">Ad slot &mdash; above the footer.<br>
 Fill <code>adsenseClient</code> and <code>adSlotFooter</code> in <code>config.js</code>, then rebuild.</div></div>
 </div><footer class="foot"><div class="wrap">

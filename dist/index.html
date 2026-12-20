@@ -338,7 +338,14 @@ Fill <code>adsenseClient</code> and <code>adSlotInline</code> in <code>config.js
 <span class="btn gold" aria-disabled="true">Set <code>productUrl</code> in config.js</span>
 </section>
 <section class="signup"><h2>Get each morning's pasuram by email</h2>
-<p>Set <code>newsletterEndpoint</code> in <code>config.js</code> (a free Formspree or Buttondown form) and this sign-up goes live. The list is the one asset that carries from this Margazhi to the next.</p></section>
+<p>One mail a day through Margazhi &mdash; the pasuram, the Tanglish reading and the meaning. Nothing else, and you can leave any time.</p>
+<form id="subscribe" action="https://buttondown.com/api/emails/embed-subscribe/thiruppavai" method="post">
+<label class="sr-only" for="email">Email address</label>
+<input id="email" name="email" type="email" required autocomplete="email" placeholder="your@email.com">
+<button class="btn" type="submit">Send me the daily pasuram</button>
+</form>
+<p class="msg" id="submsg" hidden>Thank you &mdash; check your inbox to confirm.</p>
+</section>
 <section class="signup"><h2>Support this site</h2>
 <p>If reading here helped your Margazhi, you can send anything you like by UPI. It keeps the domain and hosting paid.</p>
 <p><strong>UPI ID: dhaaranikg0511-3@okaxis</strong><br>
