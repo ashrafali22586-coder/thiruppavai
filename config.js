@@ -10,7 +10,7 @@ module.exports = {
   siteUrl:    "https://ashrafali22586-coder.github.io/thiruppavai", // live now; swap for a custom domain later
   tagline:    "30 pasurams, one for each day of Margazhi — Tamil, Tanglish and meaning",
   authorName: "Dhaarani",
-  contactEmail: "",            // needed for AdSense approval, e.g. "you@gmail.com"
+  contactEmail: "dhaaranikg0511@gmail.com",   // shown on About, Privacy and the footer (AdSense needs it)
 
   // ---- 1. DISPLAY ADS (Google AdSense) -------------------------------
   // Apply at adsense.google.com. Approval needs: real content (this site has 30
