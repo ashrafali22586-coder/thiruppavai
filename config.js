@@ -32,7 +32,7 @@ module.exports = {
   productPrice: "\u20b949",    // shown on the button
 
   // ---- 4. DONATIONS (UPI) ---------------------------------------------
-  upiId:   "",                 // "yourname@okaxis"
+  upiId:   "dhaaranikg0511-3@okaxis",   // receives voluntary donations
   upiName: "Thiruppavai Naal Thorum",
 
   // ---- 5. EMAIL LIST (the asset that compounds year to year) -----------
