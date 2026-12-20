@@ -64,8 +64,6 @@ function nav(active) {
   const links = [
     ['index.html','Naal thorum'],
     ['calendar.html','Calendar'],
-    ['printables.html','Printable PDF'],
-    ['resources.html','Books &amp; pooja'],
     ['about.html','About']
   ];
   return `<nav class="nav"><div class="wrap">
@@ -81,8 +79,7 @@ function adRail(slot, where) {
  data-ad-format="auto" data-full-width-responsive="true"></ins>
 <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>`;
   }
-  return `<div class="adrail"><div class="ph">Ad slot &mdash; ${where}.<br>
-Fill <code>adsenseClient</code> and <code>adSlot${where === 'in-article' ? 'Inline' : where === 'above the footer' ? 'Footer' : 'Top'}</code> in <code>config.js</code>, then rebuild.</div></div>`;
+  return '';
 }
 
 function offerBlock() {
@@ -90,11 +87,10 @@ function offerBlock() {
   //   productUrl set  -> a real checkout (Razorpay, Gumroad) handles payment and delivery
   //   upiId set       -> buy.html: pay by UPI, the booklet is sent by hand
   //   neither         -> nothing to sell yet
+  if (!C.productUrl && !C.upiId) return '';
   const buy = C.productUrl
     ? `<a class="btn gold" href="${attr(C.productUrl)}" rel="noopener">Download for ${esc(C.productPrice)}</a>`
-    : C.upiId
-      ? `<a class="btn gold" href="buy.html">Get the booklet &mdash; ${esc(C.productPrice)}</a>`
-      : `<span class="btn gold" aria-disabled="true">Set <code>productUrl</code> in config.js</span>`;
+    : `<a class="btn gold" href="buy.html">Get the booklet &mdash; ${esc(C.productPrice)}</a>`;
   return `<section class="offer" id="printable">
 <p class="eyebrow">Printable</p>
 <h2>The 30-day Margazhi booklet (PDF)</h2>
@@ -119,10 +115,7 @@ function donateBlock() {
 }
 
 function newsletterBlock() {
-  if (!C.newsletterEndpoint) {
-    return `<section class="signup"><h2>Get each morning's pasuram by email</h2>
-<p>Set <code>newsletterEndpoint</code> in <code>config.js</code> (a free Formspree or Buttondown form) and this sign-up goes live. The list is the one asset that carries from this Margazhi to the next.</p></section>`;
-  }
+  if (!C.newsletterEndpoint) return '';
   return `<section class="signup"><h2>Get each morning's pasuram by email</h2>
 <p>One mail a day through Margazhi &mdash; the pasuram, the Tanglish reading and the meaning. Nothing else, and you can leave any time.</p>
 <form id="subscribe" action="${attr(C.newsletterEndpoint)}" method="post">
@@ -142,11 +135,9 @@ function foot() {
   return `<footer class="foot"><div class="wrap">
 <div class="links">
 <a href="index.html">Naal thorum</a><a href="calendar.html">Calendar</a>
-<a href="printables.html">Printable PDF</a><a href="resources.html">Books &amp; pooja</a>
-<a href="about.html">About</a><a href="disclosure.html">Affiliate disclosure</a>
-<a href="privacy.html">Privacy</a>${social}
+<a href="about.html">About</a><a href="privacy.html">Privacy</a>${social}
 </div>
-<p>The Thiruppavai itself is ${'\u0b86'}ndal's, and is in the public domain. The Tanglish reading, the meanings and this site were put together by ${esc(C.authorName)}.
+<p>The Thiruppavai itself is Andal's, and is in the public domain. The Tanglish reading, the meanings and this site were put together by ${esc(C.authorName)}.
 ${C.contactEmail ? `Write to <a href="mailto:${attr(C.contactEmail)}">${esc(C.contactEmail)}</a>.` : ''}</p>
 <p>Tanglish spelling is only a reading aid; pronunciation shifts from place to place. Where the two differ, the Tamil line is the authority.</p>
 </div></footer>
@@ -479,8 +470,8 @@ function aboutPage() {
 <p>The Tamil verses are Andal's and are in the public domain. The Tanglish lines are a reading aid, written out so that someone who speaks Tamil but does not read the script can still follow along aloud. Pronunciation differs from place to place and from family to family; where the Tanglish and the Tamil disagree, the Tamil is right.</p>
 <p>The Tanglish meanings are deliberately plain and spoken, not literary. The English meanings are short prose, not translations of the poetry.</p>
 <h2 class="sec">Who made this</h2>
-<p>${esc(C.authorName)} built this site.${C.contactEmail ? ` Corrections to the Tamil or the transliteration are welcome at <a href="mailto:${attr(C.contactEmail)}">${esc(C.contactEmail)}</a> &mdash; they are read and fixed.` : ' Add a contact email to <code>config.js</code> so readers can send corrections.'}</p>
-<p>How the site pays for itself is set out on the <a href="disclosure.html">disclosure page</a>, and what it does with visitor data on the <a href="privacy.html">privacy page</a>.</p>
+<p>${esc(C.authorName)} built this site.${C.contactEmail ? ` Corrections to the Tamil or the transliteration are welcome at <a href="mailto:${attr(C.contactEmail)}">${esc(C.contactEmail)}</a> &mdash; they are read and fixed.` : ''}</p>
+<p>This site is free, carries no advertising and sells nothing. What it does with visitor data is set out on the <a href="privacy.html">privacy page</a>.</p>
 </div>
 ${newsletterBlock()}
 ${adRail(C.adSlotFooter, 'above the footer')}
@@ -521,7 +512,7 @@ function privacyPage() {
 <h2 class="sec">Children</h2>
 <p>Nothing here is directed at children under 13, and no information is knowingly collected from them.</p>
 <h2 class="sec">Contact</h2>
-<p>${C.contactEmail ? `Questions about this policy: <a href="mailto:${attr(C.contactEmail)}">${esc(C.contactEmail)}</a>.` : 'Add a contact email in <code>config.js</code>; AdSense requires a reachable address.'}</p>
+<p>${C.contactEmail ? `Questions about this policy: <a href="mailto:${attr(C.contactEmail)}">${esc(C.contactEmail)}</a>.` : ''}</p>
 </div></div>` + foot();
 }
 
@@ -584,8 +575,7 @@ const appJs = `/* view toggle, text size, today's panel */
 })();`;
 
 function sitemap() {
-  const files = ['index.html','calendar.html','printables.html','resources.html','about.html','disclosure.html','privacy.html']
-    .concat((C.upiId || C.productUrl) ? ['buy.html'] : [])
+  const files = ['index.html','calendar.html','about.html','privacy.html']
     .concat(P.map(pageOf));
   const base = C.siteUrl.replace(/\/$/,'');
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -602,12 +592,7 @@ const written = [];
 written.push(write('index.html', homePage()));
 P.forEach((p, i) => written.push(write(pageOf(p), pasuramPage(p, i))));
 written.push(write('calendar.html', calendarPage()));
-written.push(write('resources.html', resourcesPage()));
-written.push(write('printables.html', printablesPage()));
-if (C.upiId || C.productUrl) written.push(write('buy.html', buyPage()));
-if (C.newsletterEndpoint) written.push(write('subscribed.html', subscribedPage()));
 written.push(write('about.html', aboutPage()));
-written.push(write('disclosure.html', disclosurePage()));
 written.push(write('privacy.html', privacyPage()));
 written.push(write('app.js', appJs));
 written.push(write('style.css', fs.readFileSync(path.join(__dirname,'src','style.css'),'utf8')));

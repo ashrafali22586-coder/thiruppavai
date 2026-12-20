@@ -32,12 +32,12 @@ module.exports = {
   productPrice: "\u20b949",    // shown on the button
 
   // ---- 4. DONATIONS (UPI) ---------------------------------------------
-  upiId:   "dhaaranikg0511-3@okaxis",   // receives voluntary donations
+  upiId:   "",   // receives voluntary donations
   upiName: "Thiruppavai Naal Thorum",
 
   // ---- 5. EMAIL LIST (the asset that compounds year to year) -----------
   // Free form endpoint from formspree.io or buttondown.email.
-  newsletterEndpoint: "https://buttondown.com/api/emails/embed-subscribe/thiruppavai",
+  newsletterEndpoint: "",
 
   // ---- 6. TRAFFIC ------------------------------------------------------
   gaId:       "",              // "G-XXXXXXXXXX" from Google Analytics
