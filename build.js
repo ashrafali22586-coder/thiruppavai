@@ -27,6 +27,7 @@ const pageOf = p => `pasuram-${p.n}-${p.slug}.html`;
 
 function head(o) {
   const canon = C.siteUrl.replace(/\/$/,'') + '/' + o.file;
+  const ogImg = C.siteUrl.replace(/\/$/,'') + '/' + (o.image || 'og/og-default.png');
   return `<!DOCTYPE html>
 <html lang="${o.lang || 'en'}">
 <head>
@@ -40,7 +41,13 @@ function head(o) {
 <meta property="og:description" content="${attr(o.desc)}">
 <meta property="og:url" content="${attr(canon)}">
 <meta property="og:site_name" content="${attr(C.siteName)}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="${attr(ogImg)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${attr(o.title)}">
+<meta property="og:locale" content="ta_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${attr(ogImg)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;600;700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
@@ -228,6 +235,7 @@ function pasuramPage(p, i) {
   const firstLine = p.tl[0];
   return head({
     file: pageOf(p), lang: 'en',
+    image: `og/og-${String(p.n).padStart(2, '0')}.png`,
     title: `Thiruppavai Pasuram ${p.n} — ${firstLine} | Tamil Lyrics, Tanglish & Meaning`,
     desc: `Pasuram ${p.n} of Thiruppavai, sung on Margazhi ${p.n} (${fmt(p.date)}): "${firstLine}". Tamil lyrics, Tanglish reading and the meaning in Tanglish and English.`,
     jsonld: {
