@@ -79,9 +79,15 @@ Fill <code>adsenseClient</code> and <code>adSlot${where === 'in-article' ? 'Inli
 }
 
 function offerBlock() {
+  // Three states, in order of preference:
+  //   productUrl set  -> a real checkout (Razorpay, Gumroad) handles payment and delivery
+  //   upiId set       -> buy.html: pay by UPI, the booklet is sent by hand
+  //   neither         -> nothing to sell yet
   const buy = C.productUrl
     ? `<a class="btn gold" href="${attr(C.productUrl)}" rel="noopener">Download for ${esc(C.productPrice)}</a>`
-    : `<span class="btn gold" aria-disabled="true">Set <code>productUrl</code> in config.js</span>`;
+    : C.upiId
+      ? `<a class="btn gold" href="buy.html">Get the booklet &mdash; ${esc(C.productPrice)}</a>`
+      : `<span class="btn gold" aria-disabled="true">Set <code>productUrl</code> in config.js</span>`;
   return `<section class="offer" id="printable">
 <p class="eyebrow">Printable</p>
 <h2>The 30-day Margazhi booklet (PDF)</h2>
@@ -348,7 +354,64 @@ ${offerBlock()}
 <tr><td>2&ndash;31</td><td>One pasuram each: Tamil in large type, Tanglish under it, porul below</td></tr>
 <tr><td>32</td><td>The thirty first lines on one page, for anyone who already knows them</td></tr>
 </tbody></table></div>
-<p class="note">Making the file: open <code>index.html</code> in Chrome, press Ctrl/Cmd&nbsp;+&nbsp;P and choose <em>Save as PDF</em>, then upload that file to Razorpay Payment Pages, Instamojo or Gumroad and paste the buy link into <code>productUrl</code> in <code>config.js</code>.</p>
+<p class="note">The file is built by <code>node make-booklet.js</code>, which writes it to <code>product/</code>, outside the published site. To sell it through a real checkout instead, upload it to Razorpay Payment Pages or Gumroad and paste the buy link into <code>productUrl</code> in <code>config.js</code>.</p>
+${newsletterBlock()}
+${adRail(C.adSlotFooter, 'above the footer')}
+</div>`
++ foot();
+}
+
+function buyPage() {
+  const amount = String(C.productPrice).replace(/[^0-9.]/g, '') || '49';
+  const note = 'Thiruppavai booklet';
+  const deepLink = `upi://pay?pa=${encodeURIComponent(C.upiId)}&amp;pn=${encodeURIComponent(C.upiName)}`
+    + `&amp;am=${amount}&amp;cu=INR&amp;tn=${encodeURIComponent(note)}`;
+  const mailto = C.contactEmail
+    ? `mailto:${attr(C.contactEmail)}?subject=${encodeURIComponent('Thiruppavai booklet')}`
+      + `&amp;body=${encodeURIComponent('I have paid ' + C.productPrice + ' by UPI.\n\nUPI reference number: \n\nPlease send the booklet to this address.')}`
+    : '';
+
+  return head({
+    file:'buy.html', lang:'en',
+    title:`The Thiruppavai 30-Day Booklet (PDF) — ${C.productPrice}`,
+    desc:'A print-ready booklet of all thirty Thiruppavai pasurams with Tanglish reading, meaning and a Margazhi wall calendar.'
+  })
++ nav('printables.html')
++ `<div class="wrap">
+<header class="hero">
+<p class="eyebrow">The booklet</p>
+<h1>Get the 30-day booklet</h1>
+<p>Thirty-two A4 pages &mdash; every pasuram in large Tamil type, the Tanglish reading under each line, and the meaning in Tanglish and English. Print it once and it sits by the lamp for the whole of Margazhi.</p>
+</header>
+
+<section class="offer">
+<p class="eyebrow">Two steps</p>
+<h2>1. Send ${esc(C.productPrice)} by UPI</h2>
+<p><strong>UPI ID: ${esc(C.upiId)}</strong><br>
+<a href="${deepLink}">Open your UPI app with the amount filled in</a> &mdash; or copy the ID into GPay, PhonePe or Paytm and send ${esc(C.productPrice)}.</p>
+
+<h2>2. Mail the reference number</h2>
+${C.contactEmail
+  ? `<p>Send the UPI reference number to <a href="${attr(C.contactEmail ? 'mailto:' + C.contactEmail : '#')}">${esc(C.contactEmail)}</a> and the PDF comes back to that address. <a class="btn gold" href="${mailto}">Write the mail</a></p>`
+  : `<p>Add a <code>contactEmail</code> in config.js so buyers know where to write.</p>`}
+<p class="note">This is sent by hand, usually the same evening and always within a day. It is not an automatic download &mdash; if you would rather not wait, every verse and meaning on this site is free to read and always will be.</p>
+</section>
+
+<h2 class="sec">What is inside</h2>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th>Page</th><th>Holds</th></tr></thead><tbody>
+<tr><td>Cover</td><td>The Margazhi dates for this season</td></tr>
+<tr><td>1</td><td>Wall calendar, ${esc(C.seasonStart.split('-').reverse().slice(0,2).join('/'))} onward, a box to tick each day</td></tr>
+<tr><td>2&ndash;31</td><td>One pasuram each: Tamil in large type, Tanglish under it, porul below</td></tr>
+</tbody></table></div>
+
+<h2 class="sec">Honest notes</h2>
+<ul>
+<li>The Thiruppavai is Andal's and is in the public domain. What is sold here is the typesetting, the Tanglish reading and the meanings &mdash; not the verses, which nobody can own.</li>
+<li>The same thirty pasurams are free on this site. The booklet is for people who would rather hold paper at dawn than a phone.</li>
+<li>If the file does not reach you, write again and it will be re-sent or the money returned.</li>
+</ul>
+
 ${newsletterBlock()}
 ${adRail(C.adSlotFooter, 'above the footer')}
 </div>`
@@ -481,6 +544,7 @@ const appJs = `/* view toggle, text size, today's panel */
 
 function sitemap() {
   const files = ['index.html','calendar.html','printables.html','resources.html','about.html','disclosure.html','privacy.html']
+    .concat((C.upiId || C.productUrl) ? ['buy.html'] : [])
     .concat(P.map(pageOf));
   const base = C.siteUrl.replace(/\/$/,'');
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -499,6 +563,7 @@ P.forEach((p, i) => written.push(write(pageOf(p), pasuramPage(p, i))));
 written.push(write('calendar.html', calendarPage()));
 written.push(write('resources.html', resourcesPage()));
 written.push(write('printables.html', printablesPage()));
+if (C.upiId || C.productUrl) written.push(write('buy.html', buyPage()));
 written.push(write('about.html', aboutPage()));
 written.push(write('disclosure.html', disclosurePage()));
 written.push(write('privacy.html', privacyPage()));
