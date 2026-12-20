@@ -1,0 +1,4 @@
+# The paid booklet — never publish this to the public site
+product/
+node_modules/
+.DS_Store

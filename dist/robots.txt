@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ashrafali22586-coder.github.io/thiruppavai/sitemap.xml
