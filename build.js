@@ -426,6 +426,39 @@ ${adRail(C.adSlotFooter, 'above the footer')}
 + foot();
 }
 
+function subscribedPage() {
+  return head({
+    file:'subscribed.html', lang:'en',
+    title:'Almost there — confirm your email',
+    desc:'One more step: confirm your email address to get the daily Thiruppavai pasuram through Margazhi.'
+  })
++ nav('')
++ `<div class="wrap">
+<header class="hero">
+<p class="eyebrow">One more step</p>
+<h1>Check your inbox</h1>
+<p>A confirmation mail is on its way. Open it and click the link inside &mdash; until you do, you are not on the list yet.</p>
+<p>If it is not there in a few minutes, look in Promotions or Spam. Marking it "not spam" helps the daily pasuram reach you each morning.</p>
+</header>
+
+<section class="offer">
+<p class="eyebrow">While you wait</p>
+<h2>Today's pasuram is already here</h2>
+<p>Every one of the thirty pasurams is on the site now &mdash; Tamil, the Tanglish reading and the meaning. Nothing is held back for subscribers.</p>
+<a class="btn gold" href="index.html">Go to today's pasuram</a>
+</section>
+
+<h2 class="sec">What arrives</h2>
+<ul>
+<li>One mail each morning through Margazhi, with that day's pasuram.</li>
+<li>The Tamil lines, the Tanglish reading and the porul &mdash; the same as the site.</li>
+<li>Nothing else. Every mail carries an unsubscribe link, and leaving takes one click.</li>
+</ul>
+${donateBlock()}
+</div>`
++ foot();
+}
+
 function aboutPage() {
   return head({
     file:'about.html', lang:'en',
@@ -572,6 +605,7 @@ written.push(write('calendar.html', calendarPage()));
 written.push(write('resources.html', resourcesPage()));
 written.push(write('printables.html', printablesPage()));
 if (C.upiId || C.productUrl) written.push(write('buy.html', buyPage()));
+if (C.newsletterEndpoint) written.push(write('subscribed.html', subscribedPage()));
 written.push(write('about.html', aboutPage()));
 written.push(write('disclosure.html', disclosurePage()));
 written.push(write('privacy.html', privacyPage()));
